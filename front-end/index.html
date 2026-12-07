@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Institucional</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Sistema Institucional</h1>
+
+  <div class="box health-bar">
+    <div>
+      <strong>Estado del servidor:</strong>
+      <span id="healthStatus" class="status-badge">Verificando...</span>
+    </div>
+    <button type="button" onclick="verificarHealth()">Verificar /health</button>
+  </div>
+
+  <div id="mensaje"></div>
+
+  <!-- SECCION APRENDICES -->
+  <div class="box">
+    <h2>Aprendices</h2>
+
+    <div class="row">
+      <input type="text" id="buscarTexto" placeholder="Buscar por nombre, apellido o documento" style="min-width: 280px;">
+      <button type="button" onclick="buscarAprendices()">Buscar</button>
+      <button type="button" class="secondary" onclick="cargarAprendices()">Ver todos</button>
+    </div>
+
+    <form id="formAprendiz">
+      <input type="hidden" id="aprendizId">
+      <div class="row">
+        <label>Documento <input type="text" id="aDocumento" required></label>
+        <label>Nombres <input type="text" id="aNombres" required></label>
+        <label>Apellidos <input type="text" id="aApellidos" required></label>
+        <label>Correo <input type="email" id="aCorreo" required></label>
+        <label>Teléfono <input type="text" id="aTelefono" required></label>
+        <label>Fecha Nacimiento <input type="date" id="aFecha" required></label>
+        <label>Ciudad <input type="text" id="aCiudad" required></label>
+        <label>Estado
+          <select id="aEstado">
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit" id="btnGuardarAprendiz">Guardar Aprendiz</button>
+      <button type="button" class="secondary" onclick="limpiarFormAprendiz()">Cancelar</button>
+    </form>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Documento</th><th>Nombres</th><th>Apellidos</th>
+            <th>Correo</th><th>Teléfono</th><th>Nacimiento</th><th>Ciudad</th><th>Estado</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaAprendices"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECCION PROGRAMAS -->
+  <div class="box">
+    <h2>Programas</h2>
+
+    <form id="formPrograma">
+      <input type="hidden" id="programaId">
+      <div class="row">
+        <label>Nombre <input type="text" id="pNombre" required></label>
+        <label>Código <input type="text" id="pCodigo" required></label>
+        <label>Nivel
+          <select id="pNivel">
+            <option value="Técnico">Técnico</option>
+            <option value="Tecnólogo">Tecnólogo</option>
+          </select>
+        </label>
+        <label>Duración (meses) <input type="number" id="pDuracion" min="1" required></label>
+        <label>Estado
+          <select id="pEstado">
+            <option value="true">Activo</option>
+            <option value="false">Inactivo</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit" id="btnGuardarPrograma">Guardar Programa</button>
+      <button type="button" class="secondary" onclick="limpiarFormPrograma()">Cancelar</button>
+    </form>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Nombre</th><th>Código</th><th>Nivel</th><th>Duración</th><th>Estado</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaProgramas"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
