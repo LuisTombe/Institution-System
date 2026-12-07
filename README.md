@@ -1,6 +1,6 @@
-# Sistema Institucional — Arquitectura por Capas (Cliente Web + Spring Boot + PostgreSQL)
+# Sistema Institucional — Arquitectura por Capas (Cliente Web + Spring Boot + MySQL)
 
-Aplicación web desarrollada bajo una arquitectura por capas independientes que gestiona **Programas de Formación** y **Aprendices**, conectando un cliente web en HTML, CSS y JavaScript puro con una API REST en Java / Spring Boot y persistencia en PostgreSQL ejecutado en Docker.
+Aplicación web desarrollada bajo una arquitectura por capas independientes que gestiona **Programas de Formación** y **Aprendices**, conectando un cliente web en HTML, CSS y JavaScript puro con una API REST en Java / Spring Boot y persistencia en **MySQL 8.0** ejecutado en Docker.
 
 ## Arquitectura por Capas
 
@@ -15,7 +15,7 @@ Aplicación web desarrollada bajo una arquitectura por capas independientes que 
 │   ├── repository/                    # Capa de Acceso a Datos (Spring Data JPA + @Query)
 │   ├── model/                         # Entidades JPA (aprendices, programas)
 │   └── config/                        # Configuración de CORS y carga inicial de datos
-├── docker-compose.yml                 # Capa de Datos (PostgreSQL 16 en Docker con volumen)
+├── docker-compose.yml                 # Capa de Datos (MySQL 8.0 en Docker con volumen)
 ├── .env.example                       # Plantilla de variables de entorno
 └── evidencias/                        # Capturas de funcionamiento
 ```
@@ -57,15 +57,16 @@ Asegúrate de que `.env` contenga las variables de conexión (puedes ajustar `DB
 
 ```env
 DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=institution_db
-DB_USER=institution_user
+DB_PORT=3315
+DB_NAME=api_institution_db
+DB_USER=api_user
 DB_PASSWORD=cambia_esta_clave
+MYSQL_ROOT_PASSWORD=root
 ```
 
 > El archivo `.env` está excluido en `.gitignore` por seguridad y es leído automáticamente tanto por `docker-compose.yml` como por Spring Boot (`spring.config.import=optional:file:.env[.properties]`).
 
-### 3. Levantar PostgreSQL con Docker
+### 3. Levantar MySQL con Docker
 
 ```bash
 docker compose up -d
@@ -77,7 +78,7 @@ Verifica que el contenedor esté corriendo y saludable:
 docker ps
 ```
 
-*(Para detener el contenedor sin perder los datos: `docker compose down`. Los datos persisten en el volumen `postgres_institution_data`.)*
+*(Para detener el contenedor sin perder los datos: `docker compose down`. Los datos persisten en el volumen `mysql_institution_api_data`.)*
 
 ### 4. Ejecutar el Backend (Spring Boot)
 
@@ -90,12 +91,11 @@ docker ps
 **Linux / macOS:**
 
 ```bash
-chmod +x mvnw
 ./mvnw spring-boot:run
 ```
 
 El servidor quedará disponible en `http://localhost:8080`. Al iniciar por primera vez:
-- Hibernate creará automáticamente las tablas `programas` y `aprendices` en PostgreSQL.
+- Hibernate creará automáticamente las tablas `programas` y `aprendices` en MySQL.
 - `DataInitializer` insertará registros iniciales si las tablas están vacías.
 
 Para ejecutar las pruebas unitarias:
@@ -138,8 +138,8 @@ Tienes dos opciones (ambas funcionan sin errores de CORS):
 
 ## Evidencias de Funcionamiento
 
-### 1. Contenedor de PostgreSQL corriendo y persistencia en base de datos
-![Contenedor PostgreSQL y registros](evidencias/01_postgres_docker_y_bd.png)
+### 1. Contenedor de MySQL 8.0 corriendo y persistencia en base de datos
+![Contenedor MySQL y registros](evidencias/01_mysql_docker_y_bd.png)
 
 ### 2. Respuesta del endpoint `/health`
 ![Respuesta de /health](evidencias/02_health_endpoint.png)
