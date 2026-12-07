@@ -9,15 +9,26 @@ Aplicación web desarrollada bajo una arquitectura por capas independientes que 
 │   ├── index.html
 │   ├── styles.css
 │   └── app.js
-├── src/main/java/com/sena/InstitutionSystem/
-│   ├── controller/                    # Capa de API REST y manejo global de errores
-│   ├── service/                       # Capa de Lógica de Negocio
-│   ├── repository/                    # Capa de Acceso a Datos (Spring Data JPA + @Query)
-│   ├── model/                         # Entidades JPA (aprendices, programas)
-│   └── config/                        # Configuración de CORS y carga inicial de datos
+├── src/
+│   ├── main/
+│   │   ├── java/com/sena/InstitutionSystem/
+│   │   │   ├── config/                # Configuración de CORS y carga inicial de datos
+│   │   │   ├── controller/            # Capa de API REST y manejo global de errores
+│   │   │   ├── model/                 # Entidades JPA (aprendices, programas)
+│   │   │   ├── repository/            # Capa de Acceso a Datos (Spring Data JPA + @Query)
+│   │   │   ├── service/               # Capa de Lógica de Negocio
+│   │   │   └── InstitutionSystemApplication.java
+│   │   └── resources/
+│   │       └── application.properties
+│   └── test/
+│       └── java/com/sena/InstitutionSystem/
+│           └── InstitutionSystemApplicationTests.java
+├── evidencias/                        # Capturas de funcionamiento
 ├── docker-compose.yml                 # Capa de Datos (MySQL 8.0 en Docker con volumen)
 ├── .env.example                       # Plantilla de variables de entorno
-└── evidencias/                        # Capturas de funcionamiento
+├── .gitignore                         # Exclusiones de Git (.env, target/, node_modules/, etc.)
+├── pom.xml                            # Dependencias Maven (Spring Boot + MySQL)
+└── mvnw / mvnw.cmd                    # Maven Wrapper (Linux/macOS y Windows)
 ```
 
 ## Requisitos Previos
@@ -139,16 +150,22 @@ Tienes dos opciones (ambas funcionan sin errores de CORS):
 ## Evidencias de Funcionamiento
 
 ### 1. Contenedor de MySQL 8.0 corriendo y persistencia en base de datos
-![Contenedor MySQL y registros](evidencias/01_mysql_docker_y_bd.png)
+![Verificación en CMD de MySQL y Docker](evidencias/1_mysql_docker_y_bd_cmd.jpeg)
+
+![Contenedor MySQL y registros](evidencias/1.1_mysql_docker_y_bd.png)
 
 ### 2. Respuesta del endpoint `/health`
-![Respuesta de /health](evidencias/02_health_endpoint.png)
+![Respuesta de /health](evidencias/2_health_endpoint.png)
 
 ### 3. Creación de aprendiz desde el cliente web
-![Creación de aprendiz](evidencias/03_crear_aprendiz.png)
+![Creación de aprendiz](evidencias/3_crear_aprendiz.png)
+
+![Detalle creación de aprendiz Laura](evidencias/3.1_crear_aprendiz_Laura.png)
 
 ### 4. Edición de aprendiz desde el cliente web
-![Edición de aprendiz](evidencias/04_editar_aprendiz.png)
+![Edición de aprendiz](evidencias/4_editar_aprendiz.png)
+
+![Detalle edición de aprendiz Laura](evidencias/4.1_editar_aprendiz_Laura.png)
 
 ### 5. Búsqueda personalizada (`@Query`) desde el cliente web
-![Búsqueda de aprendiz](evidencias/05_buscar_aprendiz.png)
+![Búsqueda de aprendiz](evidencias/5_buscar_aprendiz.png)
